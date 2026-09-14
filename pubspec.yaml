@@ -55,6 +55,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+  # 앱 프리뷰 녹화용 스크립트 드라이버 (App Store preview는 실제 화면 녹화여야 한다)
+  integration_test:
+    sdk: flutter
+
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
