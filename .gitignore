@@ -50,3 +50,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# raw store-screenshot captures (regenerable: scripts/capture_store_sources.sh)
+scripts/duo_captures/
+fastlane/screenshots/_source_iPhone69/
