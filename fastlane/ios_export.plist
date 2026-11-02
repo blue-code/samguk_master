@@ -4,6 +4,8 @@
 <dict>
 	<key>method</key>
 	<string>app-store</string>
+	<key>teamID</key>
+	<string>KUDC7C6Z9H</string>
 	<key>signingStyle</key>
 	<string>automatic</string>
 </dict>

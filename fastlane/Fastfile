@@ -7,7 +7,7 @@ API_ISSUER_ID  = "ed28e2d3-ce1d-4d24-8e58-373132e4b554"
 API_KEY_PATH   = File.expand_path("AuthKey_33P5W93GJQ.p8", __dir__)
 APPLE_ID       = "sukhaverse@gmail.com"
 TEAM_ID        = "KUDC7C6Z9H"
-FLUTTER_ENV    = "env -u GEM_HOME -u GEM_PATH -u RUBYOPT -u RUBYLIB -u BUNDLE_BIN_PATH -u BUNDLE_GEMFILE"
+FLUTTER_ENV    = "env -u GEM_HOME -u GEM_PATH -u RUBYOPT -u RUBYLIB -u BUNDLE_BIN_PATH -u BUNDLE_GEMFILE PATH=/Volumes/SSD/DEV_SSD/flutter-sdk/bin:$PATH"
 
 platform :ios do
   desc "App Store Connect에 앱 등록"
@@ -47,6 +47,33 @@ platform :ios do
       screenshots_path: "./fastlane/screenshots",
       precheck_include_in_app_purchases: false,
       run_precheck_before_submit: false
+    )
+  end
+
+  desc "App Store 세로형 App Preview 영상 업로드 (심사 제출 X)"
+  lane :upload_previews do
+    api_key = app_store_connect_api_key(
+      key_id: API_KEY_ID,
+      issuer_id: API_ISSUER_ID,
+      key_filepath: API_KEY_PATH,
+      duration: 1200,
+      in_house: false
+    )
+
+    deliver(
+      api_key: api_key,
+      app_identifier: APP_IDENTIFIER,
+      app_previews_path: "./fastlane/app_previews",
+      overwrite_preview_videos: true,
+      ignore_language_directory_validation: true,
+      force: true,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      automatic_release: false,
+      phased_release: false
     )
   end
 
@@ -173,8 +200,20 @@ platform :ios do
       team_id: TEAM_ID
     )
 
+    auth_xcargs = "-allowProvisioningUpdates" \
+      " -authenticationKeyPath #{API_KEY_PATH}" \
+      " -authenticationKeyID #{API_KEY_ID}" \
+      " -authenticationKeyIssuerID #{API_ISSUER_ID}" \
+      " DEVELOPMENT_TEAM=#{TEAM_ID}" \
+      " CODE_SIGN_STYLE=Automatic"
+
     sh("cd .. && #{FLUTTER_ENV} flutter pub get")
-    sh("cd .. && #{FLUTTER_ENV} flutter build ipa --release --build-name #{APP_VERSION} --build-number #{build_num} --export-options-plist=fastlane/ios_export.plist")
+    sh("cd .. && #{FLUTTER_ENV} flutter build ios --release --no-codesign --build-name #{APP_VERSION} --build-number #{build_num}")
+
+    archive_path = File.expand_path("../build/ios/archive/Runner.xcarchive", __dir__)
+    export_path = File.expand_path("../build/ios/ipa", __dir__)
+    sh("cd .. && xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -destination 'generic/platform=iOS' -archivePath #{archive_path} clean archive #{auth_xcargs}")
+    sh("cd .. && rm -rf #{export_path} && mkdir -p #{export_path} && xcodebuild -exportArchive -archivePath #{archive_path} -exportPath #{export_path} -exportOptionsPlist fastlane/ios_export.plist #{auth_xcargs}")
 
     ipa = Dir[File.expand_path("../build/ios/ipa/*.ipa", __dir__)].max_by { |path| File.mtime(path) }
     UI.user_error!("IPA not found in build/ios/ipa") unless ipa
