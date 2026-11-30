@@ -22,6 +22,7 @@ class AppStrings {
   final String loading;
   final String languageSelect;
   final String sendFeedback;
+  final String writeReview;
   // 단계 정복 모델
   final String stageClear;
   final String fullConquest;
@@ -70,6 +71,7 @@ class AppStrings {
     required this.loading,
     required this.languageSelect,
     required this.sendFeedback,
+    required this.writeReview,
     required this.stageClear,
     required this.fullConquest,
     required this.nextStage,
@@ -151,6 +153,7 @@ class AppStrings {
     loading: '천하 삼분지계를 여는 중...',
     languageSelect: '언어 선택',
     sendFeedback: '피드백 보내기',
+    writeReview: '리뷰 쓰기',
     stageClear: '단계 정복!',
     fullConquest: '천하 통일!',
     nextStage: '다음 단계 도전',
@@ -196,6 +199,7 @@ class AppStrings {
     loading: 'Loading...',
     languageSelect: 'Language',
     sendFeedback: 'Send Feedback',
+    writeReview: 'Write a Review',
     stageClear: 'STAGE CLEAR!',
     fullConquest: 'UNITED THE LAND!',
     nextStage: 'Next Stage',
@@ -241,6 +245,7 @@ class AppStrings {
     loading: '加载中...',
     languageSelect: '语言选择',
     sendFeedback: '发送反馈',
+    writeReview: '撰写评论',
     stageClear: '通关！',
     fullConquest: '天下统一！',
     nextStage: '挑战下一关',
@@ -286,6 +291,7 @@ class AppStrings {
     loading: '読み込み中...',
     languageSelect: '言語',
     sendFeedback: 'フィードバックを送る',
+    writeReview: 'レビューを書く',
     stageClear: 'ステージ制覇！',
     fullConquest: '天下統一！',
     nextStage: '次のステージへ',

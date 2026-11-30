@@ -117,6 +117,16 @@ class AdService {
     );
   }
 
+  /// 전면·리워드 광고가 지금 화면을 덮고 있는가.
+  bool _fullScreenShowing = false;
+  bool get isFullScreenAdShowing => _fullScreenShowing;
+
+  /// [window] 안에 전면 광고를 띄운 적이 있는가 — 광고 직후 별점 요청을 피하는 데 쓴다.
+  bool interstitialShownWithin(Duration window) {
+    final last = _lastInterstitialShownAt;
+    return last != null && DateTime.now().difference(last) < window;
+  }
+
   void showInterstitial({required VoidCallback onClosed}) {
     if (_adFree) {
       onClosed();
@@ -131,8 +141,10 @@ class AdService {
 
     if (_interstitialReady && _interstitialAd != null) {
       _lastInterstitialShownAt = DateTime.now();
+      _fullScreenShowing = true;
       _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
         onAdDismissedFullScreenContent: (ad) {
+          _fullScreenShowing = false;
           ad.dispose();
           _interstitialAd = null;
           _interstitialReady = false;
@@ -140,6 +152,7 @@ class AdService {
           onClosed();
         },
         onAdFailedToShowFullScreenContent: (ad, _) {
+          _fullScreenShowing = false;
           ad.dispose();
           _interstitialAd = null;
           _interstitialReady = false;
@@ -184,8 +197,10 @@ class AdService {
 
     // 보상은 광고를 끝까지 본 경우에만 지급하고, 화면 복귀는 닫힘 시점에 한다.
     var earned = false;
+    _fullScreenShowing = true;
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
+        _fullScreenShowing = false;
         ad.dispose();
         _rewardedAd = null;
         _rewardedReady = false;
@@ -194,6 +209,7 @@ class AdService {
         onClosed();
       },
       onAdFailedToShowFullScreenContent: (ad, _) {
+        _fullScreenShowing = false;
         ad.dispose();
         _rewardedAd = null;
         _rewardedReady = false;

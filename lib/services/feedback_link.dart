@@ -20,7 +20,7 @@ class FeedbackLink {
   ///    남아 있어 피드백 시트의 version 열이 전부 틀리게 찍혔다.
   ///    pubspec.yaml 의 `version:` 은 fastlane 이 --build-name 으로
   ///    덮어쓰기 때문에 진실의 원천이 아니다 — Fastfile 쪽을 보라.
-  static const String appVersion = '1.0.4';
+  static const String appVersion = '1.0.5';
 
   // 프리필 필드. type/message/email 은 사용자가 채운다.
   static const String _appField = 'entry.1556462282';

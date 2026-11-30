@@ -132,6 +132,15 @@ class QuizViewModel extends ChangeNotifier {
   int get comboBeforeWrong => _comboBeforeWrong;
   bool get awaitingRevive => _awaitingRevive;
   bool get isDailyMode => _isDailyMode;
+
+  /// 스크린샷용 데모 결과인가.
+  bool get isDemoResult => _isDemoResult;
+
+  /// 별점 요청의 "핵심 행동": 정답 [wellPlayedCorrect]개 이상으로 끝낸 판.
+  /// 이 앱엔 패배가 없지만 대부분 틀린 판은 "좋은 순간"이 아니므로 세지 않는다.
+  static const int wellPlayedCorrect = 10;
+  bool get isWellPlayedSession =>
+      _isGameOver && !_isDemoResult && _sessionCorrect >= wellPlayedCorrect;
   int get dailyStreak => _dailyStreak;
 
   /// 오늘 데일리 챌린지를 이미 완료했는가.

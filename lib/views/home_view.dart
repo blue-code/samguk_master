@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../viewmodels/quiz_viewmodel.dart';
 import '../services/external_leaderboard_service.dart';
 import '../services/feedback_link.dart';
+import '../services/review_prompt.dart';
 import '../services/game_services_manager.dart';
 import '../services/locale_provider.dart';
 import '../services/player_profile_provider.dart';
@@ -312,6 +313,13 @@ class _HomeViewState extends State<HomeView> {
             onPressed: () => FeedbackLink.open(
               locale: localeProvider.locale.languageCode,
             ),
+          ),
+          IconButton(
+            key: const Key('settings.writeReview'),
+            icon: const Icon(Icons.rate_review_outlined, color: Colors.amber),
+            tooltip: l10n.writeReview,
+            // 항상 보이는 링크 — 별점 요청 정책·쿨다운과 무관하다.
+            onPressed: ReviewPrompt.openWriteReview,
           ),
         ],
       ),

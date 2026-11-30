@@ -10,6 +10,7 @@ import 'services/locale_provider.dart';
 import 'services/player_profile_provider.dart';
 import 'services/ad_service.dart';
 import 'services/purchase_service.dart';
+import 'services/review_prompt.dart';
 import 'views/home_view.dart';
 
 void main() async {
@@ -36,6 +37,9 @@ void main() async {
   // 올바르게 판단한다.
   await PurchaseService.instance.initialize();
   await AdService.instance.initialize();
+
+  // 별점 요청 정책용 실행 일수 기록(같은 날은 1회). 시작 + 전경 복귀마다.
+  ReviewPrompt.startTrackingLaunches();
 
   runApp(
     MultiProvider(

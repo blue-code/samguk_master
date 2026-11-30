@@ -1,2 +1,1 @@
-- On the unfolded iPhone Duo screen, the app now fills the display and keeps questions and answers at a comfortable reading width
-- Built with the latest iOS SDK for better stability
+- Stability and usability improvements

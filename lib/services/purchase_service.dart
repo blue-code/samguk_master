@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'review_prompt.dart';
 
 import 'local_store.dart';
 
@@ -121,6 +122,8 @@ class PurchaseService extends ChangeNotifier {
         case PurchaseStatus.error:
         case PurchaseStatus.canceled:
           _purchasePending = false;
+          // 구매 실패·취소 직후에는 이번 실행에서 별점을 묻지 않는다(12-review-prompt.md §2).
+          ReviewPrompt.suppressForThisSession();
           break;
       }
 

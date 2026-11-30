@@ -11,6 +11,7 @@ import '../services/ad_service.dart';
 import '../services/external_leaderboard_service.dart';
 import '../services/locale_provider.dart';
 import '../services/player_profile_provider.dart';
+import '../services/review_prompt.dart';
 import '../services/sound_manager.dart';
 import '../l10n/app_strings.dart';
 
@@ -44,7 +45,25 @@ class _ResultViewState extends State<ResultView> {
           locale: profile.leaderboardLocale,
         );
       }
+      _askForReviewIfWellPlayed(quizVM);
     });
+  }
+
+  /// 별점 요청의 성공 순간(12-review-prompt.md §3 게임): 잘 끝낸 판의 결과 화면이 뜬 뒤.
+  /// 1초 뒤 이 화면이 맨 위에 있고(시트·다이얼로그 없음) 광고가 덮고 있지 않으며,
+  /// 방금 전면 광고를 거쳐 온 게 아닐 때만 묻는다. 정책(3일·3회·N·쿨다운)은 ReviewPrompt 가 판단.
+  void _askForReviewIfWellPlayed(QuizViewModel quizVM) {
+    if (!quizVM.isWellPlayedSession) return;
+    final route = ModalRoute.of(context);
+    ReviewPrompt.succeeded(
+      canPresent: () =>
+          mounted &&
+          (route?.isCurrent ?? false) &&
+          !AdService.instance.isFullScreenAdShowing &&
+          !AdService.instance.interstitialShownWithin(
+            const Duration(minutes: 3),
+          ),
+    );
   }
 
   /// 광고를 끝까지 본 경우에만 점수를 2배로 만들고, 리더보드에도 다시 올린다.
